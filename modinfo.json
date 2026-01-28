@@ -1,0 +1,13 @@
+{
+    "type": "code",
+    "name": "Death Home Setter",
+    "modid": "deathhomesetter",
+    "version": "1.0.0",
+    "description": "Automatically sets a 'death' home location when you die, allowing you to use /home death to return to your corpse. Requires MultiHomeTP.",
+    "authors": ["Neimoon"],
+    "dependencies": {
+        "game": "1.21.6",
+        "mutihometp": ""
+    },
+    "website": ""
+}
