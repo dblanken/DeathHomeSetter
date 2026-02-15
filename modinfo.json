@@ -5,6 +5,8 @@
     "version": "1.0.0",
     "description": "Automatically sets a 'death' home location when you die, allowing you to use /home death to return to your corpse. Requires MultiHomeTP.",
     "authors": ["Neimoon"],
+    "side": "server",
+    "requiredOnClient": false,
     "dependencies": {
         "game": "1.21.6",
         "mutihometp": ""
