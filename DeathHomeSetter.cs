@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
+
+[assembly: InternalsVisibleTo("DeathHomeSetter.Tests")]
 
 namespace DeathHomeSetter
 {
@@ -116,15 +119,7 @@ namespace DeathHomeSetter
                 }
 
                 string playerUID = player.PlayerUID;
-
-                // Ensure player has a homes dictionary
-                if (!playerHomes.ContainsKey(playerUID))
-                {
-                    playerHomes[playerUID] = new Dictionary<string, Vec3d>();
-                }
-
-                // Set the "death" home to the death position
-                playerHomes[playerUID]["death"] = deathPosition;
+                SetOrCreateHome(playerHomes, playerUID, deathPosition);
 
                 // Save the homes
                 saveHomesMethod.Invoke(teleportMod, null);
@@ -136,6 +131,19 @@ namespace DeathHomeSetter
             {
                 sapi.Logger.Error($"[DeathHomeSetter] Error setting death home: {ex.Message}");
             }
+        }
+
+        internal static void SetOrCreateHome(
+            Dictionary<string, Dictionary<string, Vec3d>> playerHomes,
+            string playerUID,
+            Vec3d deathPosition)
+        {
+            if (!playerHomes.ContainsKey(playerUID))
+            {
+                playerHomes[playerUID] = new Dictionary<string, Vec3d>();
+            }
+
+            playerHomes[playerUID]["death"] = deathPosition;
         }
 
         public override void Dispose()
